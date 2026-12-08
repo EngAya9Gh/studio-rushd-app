@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "appTitle": "Rushd Studio",
+  "homeTagline": "Your brand's studio, in your pocket",
+  "homeIntro": "Pick what you need, answer a few questions, and get content ready in your brand.",
+  "errorNetwork": "Couldn't connect. Check your internet and try again.",
+  "errorUnauthorized": "Your session ended. Please sign in again.",
+  "errorServer": "Something went wrong on our side. Try again shortly.",
+  "errorUnknown": "Something unexpected happened.",
+  "retry": "Try again"
+}

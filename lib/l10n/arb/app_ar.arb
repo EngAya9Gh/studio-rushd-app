@@ -1,0 +1,14 @@
+{
+  "@@locale": "ar",
+  "appTitle": "رشد ستوديو",
+  "@appTitle": {
+    "description": "App name shown in the task switcher and on the home screen."
+  },
+  "homeTagline": "استوديو علامتك، في جيبك",
+  "homeIntro": "اختر ما تحتاجه، وأجب عن أسئلة قليلة، فتستلم محتوى جاهزاً بهوية علامتك.",
+  "errorNetwork": "تعذّر الاتصال. تحقّق من الإنترنت وحاول مجدداً.",
+  "errorUnauthorized": "انتهت الجلسة. سجّل الدخول مرة أخرى.",
+  "errorServer": "حدث خطأ في الخادم. حاول بعد قليل.",
+  "errorUnknown": "حدث خطأ غير متوقع.",
+  "retry": "إعادة المحاولة"
+}

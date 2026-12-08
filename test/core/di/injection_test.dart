@@ -1,0 +1,31 @@
+import 'package:dio/dio.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:rushd_studio/app/router/app_router.dart';
+import 'package:rushd_studio/core/config/app_config.dart';
+import 'package:rushd_studio/core/di/injection.dart';
+import 'package:rushd_studio/core/storage/token_storage.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+/// Builds the real dependency graph, as `bootstrap()` does at launch.
+/// Needs the env defines: `make test` passes `env/dev.json`.
+void main() {
+  setUp(() {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+  });
+
+  tearDown(getIt.reset);
+
+  test('every registered dependency resolves', () async {
+    await configureDependencies();
+
+    final config = getIt<AppConfig>();
+    final dio = getIt<Dio>();
+
+    expect(dio.options.baseUrl, config.apiBaseUrl);
+    expect(getIt<TokenStorage>(), isA<SecureTokenStorage>());
+    expect(getIt<AppRouter>().config, isNotNull);
+  });
+}

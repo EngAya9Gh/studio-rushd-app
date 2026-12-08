@@ -1,0 +1,5 @@
+{
+  "APP_ENV": "staging",
+  "API_BASE_URL": "https://api.example.com",
+  "ENABLE_NETWORK_LOGS": true
+}

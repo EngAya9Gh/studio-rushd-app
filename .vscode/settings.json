@@ -1,0 +1,18 @@
+{
+  "editor.formatOnSave": true,
+  "dart.flutterTestAdditionalArgs": ["--dart-define-from-file=env/dev.json"],
+  "[dart]": {
+    "editor.codeActionsOnSave": {
+      "source.fixAll": "explicit",
+      "source.organizeImports": "explicit"
+    }
+  },
+  "files.exclude": {
+    "**/*.g.dart": false,
+    "**/*.freezed.dart": false
+  },
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "*.dart": "${capture}.g.dart, ${capture}.freezed.dart, ${capture}.config.dart"
+  }
+}
