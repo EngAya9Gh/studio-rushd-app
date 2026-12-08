@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:rushd_studio/core/error/api_error_code.dart';
 import 'package:rushd_studio/core/error/failure.dart';
 
 extension DioExceptionMapper on DioException {
@@ -9,36 +10,55 @@ extension DioExceptionMapper on DioException {
     DioExceptionType.transformTimeout ||
     DioExceptionType.connectionError => const NetworkFailure(),
     DioExceptionType.cancel => const CancelledFailure(),
-    DioExceptionType.badResponse => _fromResponse(response),
+    DioExceptionType.badResponse => _apiFailure(response),
     DioExceptionType.badCertificate ||
     DioExceptionType.unknown => const UnknownFailure(),
   };
 }
 
-Failure _fromResponse(Response<dynamic>? response) {
-  final data = response?.data;
-  final message = switch (data) {
-    {'message': final String text} when text.isNotEmpty => text,
-    _ => null,
+ApiFailure _apiFailure(Response<dynamic>? response) {
+  // A proxy can answer with HTML: then there is no error object at all.
+  final error = switch (response?.data) {
+    {'error': final Map<String, dynamic> error} => error,
+    _ => const <String, dynamic>{},
   };
+  final rawCode = _string(error['code']);
 
-  return switch (response?.statusCode) {
-    401 => UnauthorizedFailure(message: message),
-    422 => ValidationFailure(message: message, errors: _fieldErrors(data)),
-    final status => ServerFailure(message: message, statusCode: status),
-  };
+  return ApiFailure(
+    code: ApiErrorCode.fromWire(rawCode),
+    rawCode: rawCode,
+    statusCode: response?.statusCode,
+    message: _string(error['message']),
+    fieldErrors: _fieldErrors(error['fields']),
+    needed: _num(error['needed']),
+    balance: _num(error['balance']),
+    retryAfter: _retryAfter(
+      error['retry_after'],
+      response?.headers.value('retry-after'),
+    ),
+    minVersion: _string(error['min_version']),
+    ref: _string(error['ref']),
+  );
 }
 
-Map<String, List<String>> _fieldErrors(Object? data) {
-  if (data case {'errors': final Map<String, dynamic> errors}) {
-    return {
-      for (final MapEntry(:key, :value) in errors.entries)
-        key: switch (value) {
-          final List<dynamic> list => list.map((e) => '$e').toList(),
-          final Object other => ['$other'],
-          null => const [],
-        },
-    };
-  }
-  return const {};
+String? _string(Object? value) =>
+    value is String && value.isNotEmpty ? value : null;
+
+num? _num(Object? value) => value is num ? value : null;
+
+Map<String, String> _fieldErrors(Object? fields) => {
+  if (fields is List)
+    for (final item in fields)
+      if (item case {
+        'field': final String field,
+        'message': final String message,
+      })
+        field: message,
+};
+
+Duration? _retryAfter(Object? fromBody, String? fromHeader) {
+  final seconds = fromBody is num ? fromBody : num.tryParse(fromHeader ?? '');
+  return seconds == null
+      ? null
+      : Duration(milliseconds: (seconds * 1000).round());
 }

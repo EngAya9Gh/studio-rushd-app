@@ -25,10 +25,10 @@ make run-dev   # تشغيل على بيئة التطوير
 | المفتاح | الوصف |
 |---|---|
 | `APP_ENV` | `dev` أو `staging` أو `prod` |
-| `API_BASE_URL` | عنوان واجهة الاستوديو (API) |
+| `API_BASE_URL` | عنوان الخادم `{BASE}` بلا مسار، مثل `https://host`. التطبيق يضيف `/api/v1` بنفسه |
 | `ENABLE_NETWORK_LOGS` | طباعة الطلبات في الـ console. لا تعمل في نسخة release أبداً |
 
-العناوين الحالية مؤقتة (`api.example.com`) إلى أن نعتمد عناوين الخادم. لا تضع أسراراً في هذه الملفات: للقيم الخاصة استخدم `env/<env>.local.json`، وهو مستثنى من Git.
+العناوين الحالية مؤقتة (`api.example.com`) إلى أن يرسل فريق رشد عنوانَي الاختبار والإنتاج. لا تضع أسراراً في هذه الملفات: للقيم الخاصة استخدم `env/<env>.local.json`، وهو مستثنى من Git.
 
 ## المعمارية
 
@@ -50,11 +50,12 @@ lib/
 │   ├── app.dart              MaterialApp.router: الثيم واللغة
 │   └── router/               go_router ومسارات التطبيق
 ├── core/
-│   ├── config/               AppConfig من ملفات env
+│   ├── config/               AppConfig من ملفات env، وClientInfo (المنصة والإصدار)
 │   ├── di/                   get_it + injectable
-│   ├── network/              Dio والـ interceptors
-│   ├── error/                Failure وResult وguard() وتحويل أخطاء Dio
-│   ├── storage/              حفظ التوكن في Keychain / Keystore
+│   ├── network/              Dio والـ interceptors والترويسات وApiEvents
+│   ├── error/                رموز أخطاء الـ API وFailure وResult وguard()
+│   ├── session/              الجلسة: حفظ التوكن وتجديده
+│   ├── utils/                محوّلات JSON (أوقات الـ API)
 │   ├── usecase/              عقد UseCase
 │   ├── bloc/                 AppBlocObserver
 │   ├── theme/                الألوان والخطوط والمسافات من التصاميم
@@ -83,7 +84,18 @@ lib/
 3. **توفير الـ BLoC:** في المسار أو أعلى الشاشة: `BlocProvider(create: (_) => getIt<XBloc>())`. لا تستدعِ `getIt` داخل الـ widgets العميقة.
 4. **الحالة (State):** immutable، بـ `freezed` أو `sealed class` مع `Equatable`. استخدم `buildWhen` / `BlocSelector` لتقليل إعادة البناء.
 5. **الواجهة:** لا نصوص مكتوبة مباشرة في الكود: كل نص في `app_ar.arb` و`app_en.arb`. الألوان من `AppColors` أو `colorScheme`، والمسافات من `AppSpacing` و`AppRadius`. استخدم `EdgeInsetsDirectional` و`AlignmentDirectional` حتى يبقى التخطيط صحيحاً في RTL.
-6. **الطلبات بلا توكن** (تسجيل الدخول مثلاً): `Options(extra: {AuthInterceptor.skipAuth: true})`.
+6. **الطلبات العامة** (المعلّمة **public** في الـ API: الدخول، التسجيل، `app/config`...): `Options(extra: AuthInterceptor.public)`.
+
+## التعامل مع الـ API
+
+المرجع: دليل «Rushd Studio Mobile API v1». ما يطبّقه الـ core تلقائياً على كل طلب:
+
+- **المسار والترويسات:** كل طلب يذهب إلى `{BASE}/api/v1` ومعه `X-Client` (`ios` أو `android`) و`X-App-Version`. لا تكتب `/api/v1` في مسارات الـ data sources: اكتب `/home` مثلاً.
+- **الجلسة:** `AuthInterceptor` يضيف التوكن، ويجدّده قبل انتهائه بدقيقة، وعند `token_expired` يجدّده ويعيد الطلب مرة واحدة. التجديد طلب واحد في كل مرة مهما تزامنت الطلبات، كما يشترط الخادم. بعد أي تسجيل دخول ناجح، يمرّر الـ repository جواب الدخول إلى `SessionManager.start(json)`.
+- **نهاية الجلسة والتحديث الإجباري:** عند `session_ended` وأخواتها تُمسح التوكنات ويُرسل `SessionEnded` على `ApiEvents.stream`، وعند 426 يُرسل `UpgradeRequired`. التطبيق يستمع لهذا الـ stream ليعرض شاشة الدخول أو شاشة التحديث.
+- **الأخطاء:** كل جواب خطأ يصير `ApiFailure` فيه `code` من `ApiErrorCode`، مع الحقول الإضافية (`needed` و`balance` و`fieldErrors` و`retryAfter` و`minVersion` و`ref`). لا نعرض `message` القادم من الخادم أبداً لأنه إنجليزي للسجلات: `failure.localizedMessage(l10n)` يعطي نصنا العربي أو الإنجليزي لكل رمز.
+- **Idempotency-Key:** كل طلب ينشئ شيئاً أو يستهلك رصيداً يأخذ مفتاحاً يُنشأ لحظة ضغط المستخدم: `final key = IdempotencyKey.generate();`، ويُمرَّر إلى الـ data source الذي يرسله بـ `options: key.options`. لا تنشئ المفتاح داخل الـ data source، لأن إعادة المحاولة يجب أن تستخدم المفتاح نفسه. وعند `request_in_progress` يعيد الـ core الطلب بالمفتاح نفسه تلقائياً.
+- **الأوقات:** حقول `DateTime` في النماذج تستخدم `@ApiDateTimeConverter()`، لأن بعض أوقات الخادم تأتي بلا منطقة زمنية وهي UTC.
 
 ## المكتبات
 
@@ -95,6 +107,8 @@ lib/
 | `go_router` | التنقل |
 | `freezed`، `json_serializable` | النماذج والحالات immutable، وتحويل JSON |
 | `flutter_secure_storage` | حفظ التوكن بأمان |
+| `package_info_plus` | إصدار التطبيق لترويسة `X-App-Version` |
+| `uuid` | مفاتيح `Idempotency-Key` |
 | `shared_preferences` | الإعدادات البسيطة |
 | `flutter_localizations`، `intl` | الترجمة والتنسيق |
 | `flutter_svg` | الأيقونات والرسومات |

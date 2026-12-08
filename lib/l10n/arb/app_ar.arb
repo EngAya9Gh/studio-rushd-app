@@ -6,9 +6,47 @@
   },
   "homeTagline": "استوديو علامتك، في جيبك",
   "homeIntro": "اختر ما تحتاجه، وأجب عن أسئلة قليلة، فتستلم محتوى جاهزاً بهوية علامتك.",
+  "retry": "إعادة المحاولة",
+
   "errorNetwork": "تعذّر الاتصال. تحقّق من الإنترنت وحاول مجدداً.",
-  "errorUnauthorized": "انتهت الجلسة. سجّل الدخول مرة أخرى.",
+  "errorUnknown": "حدث خطأ غير متوقع. حاول مجدداً.",
   "errorServer": "حدث خطأ في الخادم. حاول بعد قليل.",
-  "errorUnknown": "حدث خطأ غير متوقع.",
-  "retry": "إعادة المحاولة"
+  "errorServerWithRef": "حدث خطأ في الخادم. حاول بعد قليل. رمز الخطأ: {ref}",
+  "@errorServerWithRef": {
+    "description": "Server error with the 8-character reference support uses to find the log line.",
+    "placeholders": { "ref": { "type": "String", "example": "a1b2c3d4" } }
+  },
+  "errorSessionEnded": "انتهت جلستك. سجّل الدخول مرة أخرى.",
+  "errorInvalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  "errorSocialSignInFailed": "تعذّر تسجيل الدخول. حاول مرة أخرى.",
+  "errorSignInMethodUnavailable": "طريقة الدخول هذه غير متاحة حالياً.",
+  "errorAppleEmailMissing": "لم تشارك Apple بريدك الإلكتروني. أزل التطبيق من قائمة تسجيل الدخول في حساب Apple، ثم حاول مجدداً.",
+  "errorInsufficientCredits": "رصيدك لا يكفي لهذه الخطوة: تحتاج {needed}، ورصيدك {balance}.",
+  "@errorInsufficientCredits": {
+    "placeholders": {
+      "needed": { "type": "String", "example": "30" },
+      "balance": { "type": "String", "example": "12" }
+    }
+  },
+  "errorInsufficientCreditsGeneric": "رصيدك لا يكفي لهذه الخطوة.",
+  "errorEmailNotVerified": "فعّل حسابك أولاً من الرابط في رسالة الترحيب التي وصلت إلى بريدك.",
+  "errorAccountDisabled": "هذا الحساب موقوف. تواصل مع الدعم.",
+  "errorAccountPendingDeletion": "هذا الحساب قيد الحذف. سجّل الدخول مجدداً إن أردت الاحتفاظ به.",
+  "errorReauthenticationRequired": "للمتابعة، أكّد هويتك بكلمة المرور أو بتسجيل الدخول مجدداً.",
+  "errorPurchaseOtherAccount": "هذا الشراء مسجّل لحساب رشد آخر. سجّل الدخول بالحساب الذي اشتراه.",
+  "errorPurchaseInvalid": "تعذّر التحقق من عملية الشراء. سنعيد المحاولة لاحقاً.",
+  "errorStoreDisabled": "الشراء من داخل التطبيق غير متاح حالياً.",
+  "errorForbidden": "لا تملك صلاحية لهذا الإجراء.",
+  "errorNotFound": "هذا العنصر لم يعد موجوداً.",
+  "errorAlreadyExists": "هذا موجود مسبقاً.",
+  "errorBusy": "هناك خطوة قيد التنفيذ على هذا العمل. انتظر حتى تنتهي ثم حاول مجدداً.",
+  "errorConflict": "تغيّرت حالة هذا العمل. حدّث الصفحة وحاول مجدداً.",
+  "errorTooLarge": "الملف أكبر من الحجم المسموح.",
+  "errorValidation": "راجع الحقول المحددة.",
+  "errorUpgradeRequired": "يتوفر إصدار أحدث من التطبيق. حدّثه للمتابعة.",
+  "errorRateLimited": "طلبات كثيرة في وقت قصير. انتظر قليلاً ثم حاول مجدداً.",
+  "errorDailyLimit": "استهلكت الحد اليومي. حاول مجدداً غداً.",
+  "errorLimitReached": "وصلت إلى الحد الأقصى المسموح لهذا العمل.",
+  "errorBadRequest": "تعذّر تنفيذ الطلب. راجع البيانات وحاول مجدداً.",
+  "errorUpstream": "خدمة خارجية لا تستجيب الآن. حاول بعد قليل."
 }
