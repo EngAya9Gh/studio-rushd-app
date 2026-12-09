@@ -1,5 +1,5 @@
 {
   "APP_ENV": "dev",
-  "API_BASE_URL": "https://api.example.com",
+  "API_BASE_URL": "https://studio.rushdai.com",
   "ENABLE_NETWORK_LOGS": true
 }
