@@ -6,14 +6,28 @@
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
-      "args": ["--dart-define-from-file=env/dev.json"]
+      "args": [
+        "--dart-define-from-file=env/dev.json"
+      ]
+    },
+    {
+      "name": "Rushd Studio (dev, Chrome)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "chrome",
+      "args": [
+        "--dart-define-from-file=env/dev.json"
+      ]
     },
     {
       "name": "Rushd Studio (staging)",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
-      "args": ["--dart-define-from-file=env/staging.json"]
+      "args": [
+        "--dart-define-from-file=env/staging.json"
+      ]
     },
     {
       "name": "Rushd Studio (prod, release)",
@@ -21,7 +35,9 @@
       "type": "dart",
       "flutterMode": "release",
       "program": "lib/main.dart",
-      "args": ["--dart-define-from-file=env/prod.json"]
+      "args": [
+        "--dart-define-from-file=env/prod.json"
+      ]
     }
   ]
 }

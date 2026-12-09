@@ -1,4 +1,4 @@
-.PHONY: setup gen watch format analyze test run-dev run-staging run-prod build-apk build-ipa clean
+.PHONY: setup gen watch format analyze test run-dev run-web run-staging run-prod build-apk build-ipa clean
 
 ## First run after cloning: dependencies + generated code
 setup:
@@ -25,6 +25,10 @@ test:
 
 run-dev:
 	flutter run --dart-define-from-file=env/dev.json
+
+## Quick preview in Chrome while developing (the app ships on iOS and Android)
+run-web:
+	flutter run -d chrome --dart-define-from-file=env/dev.json
 
 run-staging:
 	flutter run --dart-define-from-file=env/staging.json

@@ -16,6 +16,8 @@ make run-dev   # تشغيل على بيئة التطوير
 
 في VS Code أو Antigravity: اختر **Rushd Studio (dev)** من قائمة التشغيل (Run and Debug).
 
+للمعاينة السريعة في Chrome: `make run-web`، أو **Rushd Studio (dev, Chrome)**. الخادم يسمح بطلبات المتصفح، فلا حاجة إلى `--disable-web-security`. ولا تشغّل التطبيق بلا `--dart-define-from-file`: بدونه لا يعرف التطبيق عنوان الخادم ويتوقف عند البداية.
+
 > ملفات الكود المولَّد (`*.g.dart`، `*.freezed.dart`، `injection.config.dart`، `lib/l10n/gen/`) لا تُرفع على Git. شغّل `make gen` بعد كل `git pull`، أو `make watch` أثناء العمل.
 
 ## البيئات
