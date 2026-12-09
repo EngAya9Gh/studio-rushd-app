@@ -92,6 +92,14 @@ class SessionManager {
     }
   }
 
+  /// The refresh token to hand to `auth/logout`, if signed in.
+  Future<String?> get currentRefreshToken async =>
+      (await _storage.read())?.refreshToken;
+
+  /// Forgets the session after the user signs out. Unlike [end], it sends
+  /// no [SessionEnded] event: the sign-out flow updates the app itself.
+  Future<void> clear() => _storage.clear();
+
   /// Clears the tokens and tells the app to show sign-in.
   /// Does nothing when already signed out, so the event fires once.
   Future<void> end(ApiErrorCode reason) async {

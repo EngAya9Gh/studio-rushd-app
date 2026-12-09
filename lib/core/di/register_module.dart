@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:rushd_studio/core/config/app_config.dart';
 import 'package:rushd_studio/core/config/client_info.dart';
 import 'package:rushd_studio/core/network/api_events.dart';
@@ -20,9 +19,7 @@ abstract class RegisterModule {
 
   @preResolve
   @singleton
-  Future<ClientInfo> get clientInfo async => ClientInfo.current(
-    appVersion: (await PackageInfo.fromPlatform()).version,
-  );
+  Future<ClientInfo> get clientInfo => ClientInfo.load();
 
   @preResolve
   @singleton

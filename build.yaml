@@ -4,4 +4,6 @@ targets:
       json_serializable:
         options:
           explicit_to_json: true
+          # The API uses snake_case keys everywhere.
+          field_rename: snake
           include_if_null: false

@@ -16,3 +16,5 @@ linter:
     public_member_api_docs: false
     # dart format already wraps code; long Arabic strings shouldn't be split.
     lines_longer_than_80_chars: false
+    # Repository and data source contracts often have a single method.
+    one_member_abstracts: false

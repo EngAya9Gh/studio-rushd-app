@@ -8,11 +8,11 @@ setup:
 ## Generate code (injectable, freezed, json_serializable, l10n)
 gen:
 	flutter gen-l10n
-	dart run build_runner build --delete-conflicting-outputs
+	dart run build_runner build
 
 ## Regenerate on every save while developing
 watch:
-	dart run build_runner watch --delete-conflicting-outputs
+	dart run build_runner watch
 
 format:
 	dart format lib test

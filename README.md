@@ -77,6 +77,14 @@ lib/
             └── widgets/
 ```
 
+## تدفق تشغيل التطبيق
+
+1. `StartupCubit` يقرأ إعدادات الخادم (`GET /app/config`) ويقارن إصدار التطبيق بأقدم إصدار مدعوم.
+2. `SessionCubit` يقرأ الجلسة المحفوظة من تشغيل سابق.
+3. الـ router (`lib/app/router/app_router.dart`) يتبع حالتهما تلقائياً: شاشة البداية أثناء التحميل (مع زر إعادة المحاولة عند الفشل)، ثم شاشة التحديث الإجباري، أو شاشة الترحيب لغير المسجّلين، أو الرئيسية. لا تنقل المستخدم يدوياً بعد تسجيل الدخول أو خروجه: غيّر حالة `SessionCubit` والـ router يكمل.
+
+اسم الجهاز لترويسة `X-Device-Name` يأتي من قناة صغيرة في `AppDelegate.swift` و`MainActivity.kt`، بدل مكتبة `device_info_plus` التي تتطلب Xcode 26.
+
 ## قواعد كتابة ميزة جديدة
 
 1. **الأخطاء:** الـ data source يرمي `DioException`، والـ repository يلفّ الطلب بـ `guard(() => ...)` فيعيد `Result<T>` (`Ok` أو `Err(Failure)`). لا `try/catch` داخل الـ BLoC: استخدم `result.fold(...)`. ولعرض رسالة الخطأ للمستخدم: `failure.localizedMessage(context.l10n)`.

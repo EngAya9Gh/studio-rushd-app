@@ -4,17 +4,19 @@
   "@appTitle": {
     "description": "App name shown in the task switcher and on the home screen."
   },
-  "homeTagline": "استوديو علامتك، في جيبك",
-  "homeIntro": "اختر ما تحتاجه، وأجب عن أسئلة قليلة، فتستلم محتوى جاهزاً بهوية علامتك.",
   "retry": "إعادة المحاولة",
-
   "errorNetwork": "تعذّر الاتصال. تحقّق من الإنترنت وحاول مجدداً.",
   "errorUnknown": "حدث خطأ غير متوقع. حاول مجدداً.",
   "errorServer": "حدث خطأ في الخادم. حاول بعد قليل.",
   "errorServerWithRef": "حدث خطأ في الخادم. حاول بعد قليل. رمز الخطأ: {ref}",
   "@errorServerWithRef": {
     "description": "Server error with the 8-character reference support uses to find the log line.",
-    "placeholders": { "ref": { "type": "String", "example": "a1b2c3d4" } }
+    "placeholders": {
+      "ref": {
+        "type": "String",
+        "example": "a1b2c3d4"
+      }
+    }
   },
   "errorSessionEnded": "انتهت جلستك. سجّل الدخول مرة أخرى.",
   "errorInvalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
@@ -24,8 +26,14 @@
   "errorInsufficientCredits": "رصيدك لا يكفي لهذه الخطوة: تحتاج {needed}، ورصيدك {balance}.",
   "@errorInsufficientCredits": {
     "placeholders": {
-      "needed": { "type": "String", "example": "30" },
-      "balance": { "type": "String", "example": "12" }
+      "needed": {
+        "type": "String",
+        "example": "30"
+      },
+      "balance": {
+        "type": "String",
+        "example": "12"
+      }
     }
   },
   "errorInsufficientCreditsGeneric": "رصيدك لا يكفي لهذه الخطوة.",
@@ -48,5 +56,65 @@
   "errorDailyLimit": "استهلكت الحد اليومي. حاول مجدداً غداً.",
   "errorLimitReached": "وصلت إلى الحد الأقصى المسموح لهذا العمل.",
   "errorBadRequest": "تعذّر تنفيذ الطلب. راجع البيانات وحاول مجدداً.",
-  "errorUpstream": "خدمة خارجية لا تستجيب الآن. حاول بعد قليل."
+  "errorUpstream": "خدمة خارجية لا تستجيب الآن. حاول بعد قليل.",
+  "welcomeTitle": "استوديو علامتك، في جيبك",
+  "welcomeIntro": "اختر ما تحتاجه، وأجب عن أسئلة قليلة، فتستلم محتوى جاهزاً بهوية علامتك.",
+  "welcomeStart": "ابدأ مجاناً",
+  "welcomeHaveAccount": "لديّ حساب · تسجيل الدخول",
+  "welcomeMoreTools": "وأيضاً: استوديو الفيديو، ومجلات العروض",
+  "toolDeck": "عروض تقديمية",
+  "toolPost": "منشورات",
+  "toolShoot": "صور المنتج",
+  "toolFilm": "فيلم العلامة",
+  "toolPlan": "خطة تسويقية",
+  "updateTitle": "حدّث التطبيق",
+  "updateBody": "يتوفر إصدار أحدث من رشد ستوديو، ولم يعد هذا الإصدار مدعوماً. حدّث التطبيق من المتجر للمتابعة.",
+  "signInTitle": "تسجيل الدخول",
+  "signInSubtitle": "أهلاً بعودتك إلى رشد ستوديو.",
+  "emailLabel": "البريد الإلكتروني",
+  "passwordLabel": "كلمة المرور",
+  "showPassword": "إظهار كلمة المرور",
+  "hidePassword": "إخفاء كلمة المرور",
+  "forgotPasswordLink": "نسيت كلمة المرور؟",
+  "signInButton": "تسجيل الدخول",
+  "noAccountPrompt": "ليس لديك حساب؟",
+  "createAccountLink": "أنشئ حساباً",
+  "signUpTitle": "أنشئ حسابك",
+  "signUpSubtitle": "يبدأ حسابك برصيد ترحيبي قدره {credits}.",
+  "@signUpSubtitle": {
+    "placeholders": {
+      "credits": {
+        "type": "String",
+        "example": "10"
+      }
+    }
+  },
+  "nameLabel": "الاسم",
+  "phoneLabel": "رقم الجوال",
+  "companyLabel": "اسم النشاط",
+  "optional": "(اختياري)",
+  "signUpButton": "أنشئ حسابي",
+  "haveAccountPrompt": "لديك حساب؟",
+  "signInLink": "سجّل الدخول",
+  "emailAlreadyRegistered": "يوجد حساب بهذا البريد. سجّل الدخول، أو استعد كلمة المرور إن نسيتها.",
+  "checkInboxTitle": "تحقّق من بريدك",
+  "checkInboxBody": "أرسلنا رابط التفعيل إلى {email}. افتح الرابط، ثم سجّل الدخول.",
+  "@checkInboxBody": {
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "sara@example.com"
+      }
+    }
+  },
+  "forgotTitle": "استعادة كلمة المرور",
+  "forgotSubtitle": "أدخل بريدك، ونرسل لك رابطاً لتعيين كلمة مرور جديدة.",
+  "forgotButton": "أرسل الرابط",
+  "forgotSent": "إن كان لديك حساب بهذا البريد، فستصلك خلال دقائق رسالة فيها الرابط. الرابط صالح لساعة واحدة.",
+  "validationEmail": "أدخل بريداً إلكترونياً صحيحاً.",
+  "validationPasswordRequired": "أدخل كلمة المرور.",
+  "validationPasswordShort": "كلمة المرور 8 أحرف على الأقل.",
+  "validationPhone": "أدخل رقماً من 8 إلى 15 خانة، ويمكن أن يبدأ بـ +.",
+  "accountKept": "ألغينا طلب حذف حسابك، وحسابك باقٍ كما هو.",
+  "signOut": "تسجيل الخروج"
 }

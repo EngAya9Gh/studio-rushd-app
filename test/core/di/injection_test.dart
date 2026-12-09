@@ -7,6 +7,10 @@ import 'package:rushd_studio/core/config/client_info.dart';
 import 'package:rushd_studio/core/di/injection.dart';
 import 'package:rushd_studio/core/session/session_manager.dart';
 import 'package:rushd_studio/core/session/token_storage.dart';
+import 'package:rushd_studio/features/auth/domain/repositories/auth_repository.dart';
+import 'package:rushd_studio/features/auth/presentation/cubit/session_cubit.dart';
+import 'package:rushd_studio/features/auth/presentation/cubit/sign_in_cubit.dart';
+import 'package:rushd_studio/features/startup/presentation/cubit/startup_cubit.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
@@ -39,6 +43,10 @@ void main() {
     expect(getIt<ClientInfo>().platform, anyOf('ios', 'android'));
     expect(getIt<SessionManager>(), isNotNull);
     expect(getIt<TokenStorage>(), isA<SecureTokenStorage>());
+    expect(getIt<AuthRepository>(), isNotNull);
+    expect(getIt<StartupCubit>(), same(getIt<StartupCubit>()));
+    expect(getIt<SessionCubit>(), same(getIt<SessionCubit>()));
+    expect(getIt<SignInCubit>(), isNot(same(getIt<SignInCubit>())));
     expect(getIt<AppRouter>().config, isNotNull);
   });
 }
