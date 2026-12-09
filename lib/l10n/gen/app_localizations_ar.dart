@@ -475,4 +475,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get brandStartHere => 'ابدأ هنا';
+
+  @override
+  String priceFrom(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'من $count رصيد',
+      many: 'من $count رصيداً',
+      few: 'من $count أرصدة',
+      two: 'من رصيدين',
+      one: 'من رصيد واحد',
+      zero: 'مجاناً',
+    );
+    return '$_temp0';
+  }
 }

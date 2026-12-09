@@ -206,5 +206,15 @@
   },
   "pricePlanFree": "الخطة مجانية",
   "pricePerStep": "السعر لكل خطوة",
-  "brandStartHere": "ابدأ هنا"
+  "brandStartHere": "ابدأ هنا",
+  "priceFrom": "{count, plural, =0{مجاناً} =1{من رصيد واحد} =2{من رصيدين} few{من {count} أرصدة} many{من {count} رصيداً} other{من {count} رصيد}}",
+  "@priceFrom": {
+    "description": "The lowest price of a tool whose extras cost more. After «من» the dual is رصيدين.",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "example": "5"
+      }
+    }
+  }
 }

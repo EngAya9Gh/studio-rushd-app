@@ -17,6 +17,15 @@ void main() {
     expect(ToolKind.shoot.priceLabel(samplePrices, ar), 'رصيدان للصورة');
     expect(ToolKind.film.priceLabel(samplePrices, ar), 'السعر لكل خطوة');
     expect(ToolKind.brand.priceLabel(samplePrices, ar), 'ابدأ هنا');
+    expect(ToolKind.catalog.priceLabel(samplePrices, ar), 'من رصيد واحد');
+    expect(ToolKind.video.priceLabel(samplePrices, ar), 'من 5 أرصدة');
+  });
+
+  test('uses the genitive dual after «من»', () {
+    final prices = PriceListModel.fromJson(const {
+      'catalog': {'catalog': 2},
+    });
+    expect(ToolKind.catalog.priceLabel(prices, ar), 'من رصيدين');
   });
 
   test('follows Arabic number agreement', () {
@@ -35,8 +44,10 @@ void main() {
 
   test('shows no number it does not have', () {
     expect(ToolKind.post.priceLabel(null, ar), isNull);
-    expect(ToolKind.catalog.priceLabel(samplePrices, ar), isNull);
-    expect(ToolKind.video.priceLabel(samplePrices, ar), isNull);
+    expect(
+      ToolKind.video.priceLabel(PriceListModel.fromJson(const {}), ar),
+      isNull,
+    );
   });
 
   test('every tool appears in exactly one group', () {

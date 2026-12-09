@@ -133,5 +133,6 @@
   "pricePerPhoto": "{count, plural, =0{Free photos} =1{1 credit a photo} other{{count} credits a photo}}",
   "pricePlanFree": "The plan is free",
   "pricePerStep": "Priced per step",
-  "brandStartHere": "Start here"
+  "brandStartHere": "Start here",
+  "priceFrom": "{count, plural, =0{Free} =1{From 1 credit} other{From {count} credits}}"
 }

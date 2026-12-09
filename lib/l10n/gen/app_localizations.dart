@@ -901,6 +901,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ابدأ هنا'**
   String get brandStartHere;
+
+  /// The lowest price of a tool whose extras cost more. After «من» the dual is رصيدين.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{مجاناً} =1{من رصيد واحد} =2{من رصيدين} few{من {count} أرصدة} many{من {count} رصيداً} other{من {count} رصيد}}'**
+  String priceFrom(num count);
 }
 
 class _AppLocalizationsDelegate

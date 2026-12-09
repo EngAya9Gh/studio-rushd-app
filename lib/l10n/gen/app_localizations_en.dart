@@ -478,4 +478,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get brandStartHere => 'Start here';
+
+  @override
+  String priceFrom(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'From $count credits',
+      one: 'From 1 credit',
+      zero: 'Free',
+    );
+    return '$_temp0';
+  }
 }

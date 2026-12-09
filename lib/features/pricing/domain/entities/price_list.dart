@@ -25,6 +25,12 @@ class PriceList extends Equatable {
   /// Product Studio: each ad photo.
   num? get productPhoto => this['product_studio.photo'];
 
+  /// Catalog: designing one (AI backgrounds cost more).
+  num? get catalog => this['catalog.catalog'];
+
+  /// Video Studio: the cheapest job, editing (short clips cost more).
+  num? get videoEdit => this['video_studio.edit'];
+
   @override
   List<Object?> get props => [_credits];
 }

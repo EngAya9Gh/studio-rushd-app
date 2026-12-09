@@ -13,9 +13,17 @@ void main() {
     expect(samplePrices['product_studio.ad_clip'], 18);
   });
 
-  test('prices an object with a total at its own path', () {
-    expect(samplePrices['brand_film.tiers.cinematic'], 30);
-    expect(samplePrices['brand_film.tiers.cinematic.clip'], 28);
+  test('reads nested groups by their full path', () {
+    expect(samplePrices['brand_film.tiers.cinematic.per_scene'], 30);
+    expect(samplePrices['brand_film.tiers.simple.clip'], 6);
+    expect(samplePrices['director.free_left'], 10);
+    expect(samplePrices.catalog, 1);
+    expect(samplePrices.videoEdit, 5);
+  });
+
+  test('skips text and lists', () {
+    expect(samplePrices['unit'], isNull);
+    expect(samplePrices['packs'], isNull);
   });
 
   test('ignores lists and text, and missing prices are null', () {

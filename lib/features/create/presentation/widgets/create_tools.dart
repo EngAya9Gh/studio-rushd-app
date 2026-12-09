@@ -48,8 +48,8 @@ extension CreateToolDetails on ToolKind {
 
   /// Whether the badge depends on a server price (vs. fixed wording).
   bool get isPriced => switch (this) {
-    ToolKind.post || ToolKind.plan || ToolKind.deck || ToolKind.shoot => true,
-    _ => false,
+    ToolKind.film || ToolKind.brand => false,
+    _ => true,
   };
 
   /// The price badge, worded from the server's current prices. Null when
@@ -70,8 +70,9 @@ extension CreateToolDetails on ToolKind {
       // Each step of a film has its own price, shown inside the tool.
       ToolKind.film => l10n.pricePerStep,
       ToolKind.brand => l10n.brandStartHere,
-      // On the website in the first wave; the guide lists no app prices.
-      ToolKind.catalog || ToolKind.video => null,
+      // Prices start here; extras (AI backgrounds, short clips) cost more.
+      ToolKind.catalog => price((p) => p.catalog)?.let(l10n.priceFrom),
+      ToolKind.video => price((p) => p.videoEdit)?.let(l10n.priceFrom),
     };
   }
 }

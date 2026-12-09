@@ -1,11 +1,10 @@
 import 'package:rushd_studio/features/pricing/domain/entities/price_list.dart';
 
-/// Reads `GET /prices` without assuming more of its shape than the API guide
-/// gives (field paths such as `deck.per_slide`), so new or reshaped fields
-/// never break the app:
-/// - every number becomes `section.field` → value, at any depth;
-/// - an object that holds a `total` (e.g. a film tier: picture + clip) is
-///   also priced at its own path, e.g. `brand_film.tiers.cinematic` → 30.
+/// Reads `GET /prices`. Each group is one tool, and a price's key is its
+/// path, as the API guide names them: `deck.per_slide`,
+/// `brand_film.tiers.cinematic.per_scene`, `director.free_left`.
+/// Every number is kept at any depth; text (`unit`) and lists (`packs`,
+/// read by the store screen) are skipped, so new fields never break the app.
 abstract final class PriceListModel {
   static PriceList fromJson(Map<String, dynamic> json) {
     final credits = <String, num>{};
@@ -15,7 +14,6 @@ abstract final class PriceListModel {
         case final num number:
           credits[path] = number;
         case final Map<String, dynamic> map:
-          if (map['total'] case final num total) credits[path] = total;
           for (final MapEntry(:key, :value) in map.entries) {
             walk(path.isEmpty ? key : '$path.$key', value);
           }
