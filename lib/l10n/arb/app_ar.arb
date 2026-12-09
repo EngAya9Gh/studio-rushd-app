@@ -161,5 +161,50 @@
   "tabPlan": "الخطة",
   "tabAccount": "حسابي",
   "navigationLabel": "التنقل الرئيسي",
-  "comingSoon": "قريباً في التطبيق."
+  "comingSoon": "قريباً في التطبيق.",
+  "createSubtitle": "اختر أداة، وسنرشدك خطوة بخطوة",
+  "close": "إغلاق",
+  "createGroupSocial": "للنشر على منصات التواصل",
+  "createGroupSell": "للعرض والبيع",
+  "createGroupVideo": "للفيديو",
+  "createGroupBrand": "هوية علامتك",
+  "createPostSummary": "صورة ونص جاهزان من فكرتك",
+  "createPlanSummary": "تقويم محتوى لشهر كامل",
+  "createDeckSummary": "عرض كامل من موضوع أو ملف",
+  "createShootSummary": "صور إعلانية من صورة واحدة",
+  "createCatalogSummary": "منتجاتك وأسعارك في مجلة",
+  "createFilmSummary": "من فكرتك أو ملفك، ومعه مخرج",
+  "createVideoSummary": "مونتاج وترجمة لفيديو صوّرته",
+  "createBrandSummary": "شعارك وألوانك وخطوطك",
+  "priceCredits": "{count, plural, =0{مجاناً} =1{رصيد واحد} =2{رصيدان} few{{count} أرصدة} many{{count} رصيداً} other{{count} رصيد}}",
+  "@priceCredits": {
+    "description": "A price in credits, with Arabic number agreement.",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "example": "2"
+      }
+    }
+  },
+  "pricePerSlide": "{count, plural, =0{الشرائح مجانية} =1{رصيد للشريحة} =2{رصيدان للشريحة} few{{count} أرصدة للشريحة} many{{count} رصيداً للشريحة} other{{count} رصيد للشريحة}}",
+  "@pricePerSlide": {
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "example": "2"
+      }
+    }
+  },
+  "pricePerPhoto": "{count, plural, =0{الصور مجانية} =1{رصيد للصورة} =2{رصيدان للصورة} few{{count} أرصدة للصورة} many{{count} رصيداً للصورة} other{{count} رصيد للصورة}}",
+  "@pricePerPhoto": {
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "example": "2"
+      }
+    }
+  },
+  "pricePlanFree": "الخطة مجانية",
+  "pricePerStep": "السعر لكل خطوة",
+  "brandStartHere": "ابدأ هنا"
 }

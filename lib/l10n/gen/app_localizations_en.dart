@@ -391,4 +391,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comingSoon => 'Coming soon to the app.';
+
+  @override
+  String get createSubtitle => 'Pick a tool and we\'ll guide you step by step';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get createGroupSocial => 'For social media';
+
+  @override
+  String get createGroupSell => 'To present and sell';
+
+  @override
+  String get createGroupVideo => 'For video';
+
+  @override
+  String get createGroupBrand => 'Your brand';
+
+  @override
+  String get createPostSummary => 'A picture and text, ready from your idea';
+
+  @override
+  String get createPlanSummary => 'A full month of content';
+
+  @override
+  String get createDeckSummary => 'A full deck from a topic or a file';
+
+  @override
+  String get createShootSummary => 'Ad photos from a single photo';
+
+  @override
+  String get createCatalogSummary => 'Your products and prices in a catalog';
+
+  @override
+  String get createFilmSummary => 'From your idea or file, with a director';
+
+  @override
+  String get createVideoSummary => 'Editing and subtitles for your video';
+
+  @override
+  String get createBrandSummary => 'Your logo, colors and fonts';
+
+  @override
+  String priceCredits(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count credits',
+      one: '1 credit',
+      zero: 'Free',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pricePerSlide(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count credits a slide',
+      one: '1 credit a slide',
+      zero: 'Free slides',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pricePerPhoto(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count credits a photo',
+      one: '1 credit a photo',
+      zero: 'Free photos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pricePlanFree => 'The plan is free';
+
+  @override
+  String get pricePerStep => 'Priced per step';
+
+  @override
+  String get brandStartHere => 'Start here';
 }

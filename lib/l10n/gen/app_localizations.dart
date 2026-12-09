@@ -781,6 +781,126 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'قريباً في التطبيق.'**
   String get comingSoon;
+
+  /// No description provided for @createSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر أداة، وسنرشدك خطوة بخطوة'**
+  String get createSubtitle;
+
+  /// No description provided for @close.
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق'**
+  String get close;
+
+  /// No description provided for @createGroupSocial.
+  ///
+  /// In ar, this message translates to:
+  /// **'للنشر على منصات التواصل'**
+  String get createGroupSocial;
+
+  /// No description provided for @createGroupSell.
+  ///
+  /// In ar, this message translates to:
+  /// **'للعرض والبيع'**
+  String get createGroupSell;
+
+  /// No description provided for @createGroupVideo.
+  ///
+  /// In ar, this message translates to:
+  /// **'للفيديو'**
+  String get createGroupVideo;
+
+  /// No description provided for @createGroupBrand.
+  ///
+  /// In ar, this message translates to:
+  /// **'هوية علامتك'**
+  String get createGroupBrand;
+
+  /// No description provided for @createPostSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة ونص جاهزان من فكرتك'**
+  String get createPostSummary;
+
+  /// No description provided for @createPlanSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقويم محتوى لشهر كامل'**
+  String get createPlanSummary;
+
+  /// No description provided for @createDeckSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض كامل من موضوع أو ملف'**
+  String get createDeckSummary;
+
+  /// No description provided for @createShootSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'صور إعلانية من صورة واحدة'**
+  String get createShootSummary;
+
+  /// No description provided for @createCatalogSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'منتجاتك وأسعارك في مجلة'**
+  String get createCatalogSummary;
+
+  /// No description provided for @createFilmSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'من فكرتك أو ملفك، ومعه مخرج'**
+  String get createFilmSummary;
+
+  /// No description provided for @createVideoSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'مونتاج وترجمة لفيديو صوّرته'**
+  String get createVideoSummary;
+
+  /// No description provided for @createBrandSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'شعارك وألوانك وخطوطك'**
+  String get createBrandSummary;
+
+  /// A price in credits, with Arabic number agreement.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{مجاناً} =1{رصيد واحد} =2{رصيدان} few{{count} أرصدة} many{{count} رصيداً} other{{count} رصيد}}'**
+  String priceCredits(num count);
+
+  /// No description provided for @pricePerSlide.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{الشرائح مجانية} =1{رصيد للشريحة} =2{رصيدان للشريحة} few{{count} أرصدة للشريحة} many{{count} رصيداً للشريحة} other{{count} رصيد للشريحة}}'**
+  String pricePerSlide(num count);
+
+  /// No description provided for @pricePerPhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{الصور مجانية} =1{رصيد للصورة} =2{رصيدان للصورة} few{{count} أرصدة للصورة} many{{count} رصيداً للصورة} other{{count} رصيد للصورة}}'**
+  String pricePerPhoto(num count);
+
+  /// No description provided for @pricePlanFree.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطة مجانية'**
+  String get pricePlanFree;
+
+  /// No description provided for @pricePerStep.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر لكل خطوة'**
+  String get pricePerStep;
+
+  /// No description provided for @brandStartHere.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ هنا'**
+  String get brandStartHere;
 }
 
 class _AppLocalizationsDelegate

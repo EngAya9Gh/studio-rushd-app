@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:injectable/injectable.dart';
 import 'package:rushd_studio/app/router/app_routes.dart';
@@ -14,6 +14,7 @@ import 'package:rushd_studio/features/auth/presentation/pages/forgot_password_pa
 import 'package:rushd_studio/features/auth/presentation/pages/sign_in_page.dart';
 import 'package:rushd_studio/features/auth/presentation/pages/sign_up_page.dart';
 import 'package:rushd_studio/features/auth/presentation/pages/welcome_page.dart';
+import 'package:rushd_studio/features/create/presentation/pages/create_page.dart';
 import 'package:rushd_studio/features/home/presentation/pages/home_page.dart';
 import 'package:rushd_studio/features/startup/presentation/cubit/startup_cubit.dart';
 import 'package:rushd_studio/features/startup/presentation/pages/splash_page.dart';
@@ -104,7 +105,9 @@ class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.create,
-        builder: (context, _) => ComingSoonPage(title: context.l10n.tabCreate),
+        // Slides up over the tabs, like the design's sheet.
+        pageBuilder: (_, _) =>
+            const MaterialPage(fullscreenDialog: true, child: CreatePage()),
       ),
     ],
   );

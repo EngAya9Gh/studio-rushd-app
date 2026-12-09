@@ -379,4 +379,100 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get comingSoon => 'قريباً في التطبيق.';
+
+  @override
+  String get createSubtitle => 'اختر أداة، وسنرشدك خطوة بخطوة';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get createGroupSocial => 'للنشر على منصات التواصل';
+
+  @override
+  String get createGroupSell => 'للعرض والبيع';
+
+  @override
+  String get createGroupVideo => 'للفيديو';
+
+  @override
+  String get createGroupBrand => 'هوية علامتك';
+
+  @override
+  String get createPostSummary => 'صورة ونص جاهزان من فكرتك';
+
+  @override
+  String get createPlanSummary => 'تقويم محتوى لشهر كامل';
+
+  @override
+  String get createDeckSummary => 'عرض كامل من موضوع أو ملف';
+
+  @override
+  String get createShootSummary => 'صور إعلانية من صورة واحدة';
+
+  @override
+  String get createCatalogSummary => 'منتجاتك وأسعارك في مجلة';
+
+  @override
+  String get createFilmSummary => 'من فكرتك أو ملفك، ومعه مخرج';
+
+  @override
+  String get createVideoSummary => 'مونتاج وترجمة لفيديو صوّرته';
+
+  @override
+  String get createBrandSummary => 'شعارك وألوانك وخطوطك';
+
+  @override
+  String priceCredits(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count رصيد',
+      many: '$count رصيداً',
+      few: '$count أرصدة',
+      two: 'رصيدان',
+      one: 'رصيد واحد',
+      zero: 'مجاناً',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pricePerSlide(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count رصيد للشريحة',
+      many: '$count رصيداً للشريحة',
+      few: '$count أرصدة للشريحة',
+      two: 'رصيدان للشريحة',
+      one: 'رصيد للشريحة',
+      zero: 'الشرائح مجانية',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pricePerPhoto(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count رصيد للصورة',
+      many: '$count رصيداً للصورة',
+      few: '$count أرصدة للصورة',
+      two: 'رصيدان للصورة',
+      one: 'رصيد للصورة',
+      zero: 'الصور مجانية',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pricePlanFree => 'الخطة مجانية';
+
+  @override
+  String get pricePerStep => 'السعر لكل خطوة';
+
+  @override
+  String get brandStartHere => 'ابدأ هنا';
 }
