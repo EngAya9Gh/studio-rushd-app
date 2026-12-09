@@ -17,9 +17,22 @@ class AppConfig {
     const enableNetworkLogs = bool.fromEnvironment('ENABLE_NETWORK_LOGS');
 
     if (baseUrl.isEmpty) {
-      throw StateError(
-        'API_BASE_URL is missing. Run the app with '
-        '--dart-define-from-file=env/dev.json (or use `make run-dev`).',
+      // A release must say which server it talks to.
+      if (kReleaseMode) {
+        throw StateError(
+          'API_BASE_URL is missing. Build with '
+          '--dart-define-from-file=env/prod.json (or use `make build-apk`).',
+        );
+      }
+      // A plain `flutter run` in development: use env/dev.json's values.
+      debugPrint(
+        'API_BASE_URL not set: using the dev server $_devBaseUrl. '
+        'Pass --dart-define-from-file=env/<env>.json to choose another.',
+      );
+      return const AppConfig(
+        environment: AppEnvironment.dev,
+        baseUrl: _devBaseUrl,
+        enableNetworkLogs: true,
       );
     }
 
@@ -32,6 +45,9 @@ class AppConfig {
       enableNetworkLogs: enableNetworkLogs && !kReleaseMode,
     );
   }
+
+  /// Keep equal to API_BASE_URL in env/dev.json.
+  static const _devBaseUrl = 'https://studio.rushdai.com';
 
   final AppEnvironment environment;
 

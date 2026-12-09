@@ -16,11 +16,11 @@ make run-dev   # تشغيل على بيئة التطوير
 
 في VS Code أو Antigravity: اختر **Rushd Studio (dev)** من قائمة التشغيل (Run and Debug).
 
-للمعاينة السريعة في Chrome: `make run-web`، أو **Rushd Studio (dev, Chrome)**. الخادم يسمح بطلبات المتصفح، فلا حاجة إلى `--disable-web-security`. ولا تشغّل التطبيق بلا `--dart-define-from-file`: بدونه لا يعرف التطبيق عنوان الخادم ويتوقف عند البداية.
+للمعاينة السريعة في Chrome: `make run-web`، أو **Rushd Studio (dev, Chrome)**. الخادم يسمح بطلبات المتصفح، فلا حاجة إلى `--disable-web-security`. ويعمل `flutter run` العادي أيضاً بإعدادات `dev`. أما نسخ الإنتاج (release) فتتطلب `--dart-define-from-file` دائماً.
 
 > ملفات الكود المولَّد (`*.g.dart`، `*.freezed.dart`، `injection.config.dart`) لا تُرفع على Git. شغّل `make gen` بعد كل `git pull`، أو `make watch` أثناء العمل.
 >
-> ملفات الترجمة المولَّدة في `lib/l10n/gen/` مرفوعة على Git عن قصد، لأن أدوات Flutter قد تحذفها أثناء البناء، خصوصاً إذا امتلأ القرص. إن ظهر خطأ `app_localizations.dart: No such file`، فشغّل `flutter gen-l10n` أو `git checkout lib/l10n/gen`.
+> ملفات الترجمة المولَّدة في `lib/l10n/gen/` مرفوعة على Git، وتُولَّد بالأمر `make l10n` بعد أي تعديل على ملفات `arb`. لا تُضف ملف `l10n.yaml`: وجوده يجعل `flutter run` يعامل هذه الملفات كمخرجات بناء، فيحذفها عند الانتقال بين إعدادات بناء مختلفة (مثل Chrome ثم الاختبارات).
 
 ## البيئات
 
