@@ -490,4 +490,142 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get workFilm => 'فيلم';
+
+  @override
+  String get workDeck => 'عرض';
+
+  @override
+  String get workPost => 'منشور';
+
+  @override
+  String get workShoot => 'صور';
+
+  @override
+  String get workPlan => 'خطة';
+
+  @override
+  String get workCatalog => 'مجلة';
+
+  @override
+  String get workVideo => 'فيديو';
+
+  @override
+  String get workOther => 'عمل';
+
+  @override
+  String get filterAll => 'الكل';
+
+  @override
+  String get filterFilms => 'أفلام';
+
+  @override
+  String get filterDecks => 'عروض';
+
+  @override
+  String get filterPosts => 'منشورات';
+
+  @override
+  String get filterShoots => 'صور';
+
+  @override
+  String get filterPlans => 'خطط';
+
+  @override
+  String get filterVideos => 'فيديو';
+
+  @override
+  String get filterCatalogs => 'مجلات';
+
+  @override
+  String get stateWorking => 'يُصنع';
+
+  @override
+  String get stateWaiting => 'دورك';
+
+  @override
+  String get stateFailed => 'تعذّر';
+
+  @override
+  String get inProgressWorking => 'يُصنع الآن، وسنُعلمك حين يجهز';
+
+  @override
+  String get inProgressWaiting => 'بانتظار مراجعتك لتكمل';
+
+  @override
+  String get today => 'اليوم';
+
+  @override
+  String get yesterday => 'أمس';
+
+  @override
+  String countSlides(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شريحة',
+      many: '$count شريحة',
+      few: '$count شرائح',
+      two: 'شريحتان',
+      one: 'شريحة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String countScenes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مشهد',
+      many: '$count مشهداً',
+      few: '$count مشاهد',
+      two: 'مشهدان',
+      one: 'مشهد واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String countPosts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منشور',
+      many: '$count منشوراً',
+      few: '$count منشورات',
+      two: 'منشوران',
+      one: 'منشور واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String countPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صورة',
+      many: '$count صورة',
+      few: '$count صور',
+      two: 'صورتان',
+      one: 'صورة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryEmptyTitle => 'لم تصنع شيئاً بعد';
+
+  @override
+  String get libraryEmptyBody =>
+      'كل ما تصنعه يظهر هنا: العروض والمنشورات والصور والأفلام.';
+
+  @override
+  String get libraryEmptyAction => 'اصنع أول عمل';
+
+  @override
+  String get libraryEmptyFiltered => 'لا أعمال من هذا النوع بعد';
 }

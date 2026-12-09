@@ -907,6 +907,192 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{count, plural, =0{مجاناً} =1{من رصيد واحد} =2{من رصيدين} few{من {count} أرصدة} many{من {count} رصيداً} other{من {count} رصيد}}'**
   String priceFrom(num count);
+
+  /// No description provided for @workFilm.
+  ///
+  /// In ar, this message translates to:
+  /// **'فيلم'**
+  String get workFilm;
+
+  /// No description provided for @workDeck.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض'**
+  String get workDeck;
+
+  /// No description provided for @workPost.
+  ///
+  /// In ar, this message translates to:
+  /// **'منشور'**
+  String get workPost;
+
+  /// No description provided for @workShoot.
+  ///
+  /// In ar, this message translates to:
+  /// **'صور'**
+  String get workShoot;
+
+  /// No description provided for @workPlan.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة'**
+  String get workPlan;
+
+  /// No description provided for @workCatalog.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجلة'**
+  String get workCatalog;
+
+  /// No description provided for @workVideo.
+  ///
+  /// In ar, this message translates to:
+  /// **'فيديو'**
+  String get workVideo;
+
+  /// No description provided for @workOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمل'**
+  String get workOther;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get filterAll;
+
+  /// No description provided for @filterFilms.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفلام'**
+  String get filterFilms;
+
+  /// No description provided for @filterDecks.
+  ///
+  /// In ar, this message translates to:
+  /// **'عروض'**
+  String get filterDecks;
+
+  /// No description provided for @filterPosts.
+  ///
+  /// In ar, this message translates to:
+  /// **'منشورات'**
+  String get filterPosts;
+
+  /// No description provided for @filterShoots.
+  ///
+  /// In ar, this message translates to:
+  /// **'صور'**
+  String get filterShoots;
+
+  /// No description provided for @filterPlans.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطط'**
+  String get filterPlans;
+
+  /// No description provided for @filterVideos.
+  ///
+  /// In ar, this message translates to:
+  /// **'فيديو'**
+  String get filterVideos;
+
+  /// No description provided for @filterCatalogs.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجلات'**
+  String get filterCatalogs;
+
+  /// No description provided for @stateWorking.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُصنع'**
+  String get stateWorking;
+
+  /// No description provided for @stateWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'دورك'**
+  String get stateWaiting;
+
+  /// No description provided for @stateFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر'**
+  String get stateFailed;
+
+  /// No description provided for @inProgressWorking.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُصنع الآن، وسنُعلمك حين يجهز'**
+  String get inProgressWorking;
+
+  /// No description provided for @inProgressWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار مراجعتك لتكمل'**
+  String get inProgressWaiting;
+
+  /// No description provided for @today.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get today;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In ar, this message translates to:
+  /// **'أمس'**
+  String get yesterday;
+
+  /// No description provided for @countSlides.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{شريحة واحدة} =2{شريحتان} few{{count} شرائح} many{{count} شريحة} other{{count} شريحة}}'**
+  String countSlides(int count);
+
+  /// No description provided for @countScenes.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{مشهد واحد} =2{مشهدان} few{{count} مشاهد} many{{count} مشهداً} other{{count} مشهد}}'**
+  String countScenes(int count);
+
+  /// No description provided for @countPosts.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{منشور واحد} =2{منشوران} few{{count} منشورات} many{{count} منشوراً} other{{count} منشور}}'**
+  String countPosts(int count);
+
+  /// No description provided for @countPhotos.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{صورة واحدة} =2{صورتان} few{{count} صور} many{{count} صورة} other{{count} صورة}}'**
+  String countPhotos(int count);
+
+  /// No description provided for @libraryEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تصنع شيئاً بعد'**
+  String get libraryEmptyTitle;
+
+  /// No description provided for @libraryEmptyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل ما تصنعه يظهر هنا: العروض والمنشورات والصور والأفلام.'**
+  String get libraryEmptyBody;
+
+  /// No description provided for @libraryEmptyAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'اصنع أول عمل'**
+  String get libraryEmptyAction;
+
+  /// No description provided for @libraryEmptyFiltered.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أعمال من هذا النوع بعد'**
+  String get libraryEmptyFiltered;
 }
 
 class _AppLocalizationsDelegate

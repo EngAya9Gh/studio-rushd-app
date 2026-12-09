@@ -490,4 +490,131 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get workFilm => 'Film';
+
+  @override
+  String get workDeck => 'Deck';
+
+  @override
+  String get workPost => 'Post';
+
+  @override
+  String get workShoot => 'Photos';
+
+  @override
+  String get workPlan => 'Plan';
+
+  @override
+  String get workCatalog => 'Catalog';
+
+  @override
+  String get workVideo => 'Video';
+
+  @override
+  String get workOther => 'Work';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterFilms => 'Films';
+
+  @override
+  String get filterDecks => 'Decks';
+
+  @override
+  String get filterPosts => 'Posts';
+
+  @override
+  String get filterShoots => 'Photos';
+
+  @override
+  String get filterPlans => 'Plans';
+
+  @override
+  String get filterVideos => 'Videos';
+
+  @override
+  String get filterCatalogs => 'Catalogs';
+
+  @override
+  String get stateWorking => 'Making';
+
+  @override
+  String get stateWaiting => 'Your turn';
+
+  @override
+  String get stateFailed => 'Failed';
+
+  @override
+  String get inProgressWorking =>
+      'Being made now; we\'ll let you know when it\'s ready';
+
+  @override
+  String get inProgressWaiting => 'Waiting for your review to continue';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String countSlides(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count slides',
+      one: '1 slide',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String countScenes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scenes',
+      one: '1 scene',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String countPosts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posts',
+      one: '1 post',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String countPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryEmptyTitle => 'You haven\'t made anything yet';
+
+  @override
+  String get libraryEmptyBody =>
+      'Everything you make shows up here: decks, posts, photos and films.';
+
+  @override
+  String get libraryEmptyAction => 'Make your first one';
+
+  @override
+  String get libraryEmptyFiltered => 'Nothing of this kind yet';
 }

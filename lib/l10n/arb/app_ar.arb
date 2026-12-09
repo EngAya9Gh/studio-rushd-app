@@ -216,5 +216,68 @@
         "example": "5"
       }
     }
-  }
+  },
+  "workFilm": "فيلم",
+  "workDeck": "عرض",
+  "workPost": "منشور",
+  "workShoot": "صور",
+  "workPlan": "خطة",
+  "workCatalog": "مجلة",
+  "workVideo": "فيديو",
+  "workOther": "عمل",
+  "filterAll": "الكل",
+  "filterFilms": "أفلام",
+  "filterDecks": "عروض",
+  "filterPosts": "منشورات",
+  "filterShoots": "صور",
+  "filterPlans": "خطط",
+  "filterVideos": "فيديو",
+  "filterCatalogs": "مجلات",
+  "stateWorking": "يُصنع",
+  "stateWaiting": "دورك",
+  "stateFailed": "تعذّر",
+  "inProgressWorking": "يُصنع الآن، وسنُعلمك حين يجهز",
+  "inProgressWaiting": "بانتظار مراجعتك لتكمل",
+  "today": "اليوم",
+  "yesterday": "أمس",
+  "countSlides": "{count, plural, =1{شريحة واحدة} =2{شريحتان} few{{count} شرائح} many{{count} شريحة} other{{count} شريحة}}",
+  "@countSlides": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "countScenes": "{count, plural, =1{مشهد واحد} =2{مشهدان} few{{count} مشاهد} many{{count} مشهداً} other{{count} مشهد}}",
+  "@countScenes": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "countPosts": "{count, plural, =1{منشور واحد} =2{منشوران} few{{count} منشورات} many{{count} منشوراً} other{{count} منشور}}",
+  "@countPosts": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "countPhotos": "{count, plural, =1{صورة واحدة} =2{صورتان} few{{count} صور} many{{count} صورة} other{{count} صورة}}",
+  "@countPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "libraryEmptyTitle": "لم تصنع شيئاً بعد",
+  "libraryEmptyBody": "كل ما تصنعه يظهر هنا: العروض والمنشورات والصور والأفلام.",
+  "libraryEmptyAction": "اصنع أول عمل",
+  "libraryEmptyFiltered": "لا أعمال من هذا النوع بعد"
 }

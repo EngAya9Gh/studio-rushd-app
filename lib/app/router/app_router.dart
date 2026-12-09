@@ -16,6 +16,7 @@ import 'package:rushd_studio/features/auth/presentation/pages/sign_up_page.dart'
 import 'package:rushd_studio/features/auth/presentation/pages/welcome_page.dart';
 import 'package:rushd_studio/features/create/presentation/pages/create_page.dart';
 import 'package:rushd_studio/features/home/presentation/pages/home_page.dart';
+import 'package:rushd_studio/features/library/presentation/pages/library_page.dart';
 import 'package:rushd_studio/features/startup/presentation/cubit/startup_cubit.dart';
 import 'package:rushd_studio/features/startup/presentation/pages/splash_page.dart';
 import 'package:rushd_studio/features/startup/presentation/pages/update_required_page.dart';
@@ -79,8 +80,7 @@ class AppRouter {
             routes: [
               GoRoute(
                 path: AppRoutes.library,
-                builder: (context, _) =>
-                    ComingSoonPage(title: context.l10n.tabLibrary),
+                builder: (_, _) => const LibraryPage(),
               ),
             ],
           ),
