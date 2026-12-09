@@ -116,5 +116,50 @@
   "validationPasswordShort": "كلمة المرور 8 أحرف على الأقل.",
   "validationPhone": "أدخل رقماً من 8 إلى 15 خانة، ويمكن أن يبدأ بـ +.",
   "accountKept": "ألغينا طلب حذف حسابك، وحسابك باقٍ كما هو.",
-  "signOut": "تسجيل الخروج"
+  "signOut": "تسجيل الخروج",
+  "greetingMorning": "صباح الخير",
+  "greetingEvening": "مساء الخير",
+  "creditsLabel": "رصيد",
+  "creditsBalance": "رصيدك {credits}",
+  "@creditsBalance": {
+    "placeholders": {
+      "credits": {
+        "type": "String",
+        "example": "86"
+      }
+    }
+  },
+  "todayPostReady": "منشور اليوم في خطتك · جاهز",
+  "todayPostPending": "منشور اليوم في خطتك · لم يُصمَّم بعد",
+  "todayPostPublish": "انشره",
+  "todayPostDesign": "صمّمه",
+  "noBrandCaption": "ابدأ من هنا",
+  "noBrandTitle": "عرّف علامتك مرة واحدة",
+  "noBrandAction": "ابدأ",
+  "homeWhatToMake": "ماذا تريد أن تصنع؟",
+  "homeAllTools": "شرح كل الأدوات",
+  "toolDeckTitle": "العروض التقديمية",
+  "toolDeckPromise": "اكتب موضوعك أو ارفع ملفاً، واستلم عرضاً كاملاً",
+  "toolPostTitle": "منشور سوشيال",
+  "toolPostPromise": "من فكرة إلى منشور بصورة ونص",
+  "toolShootTitle": "استوديو المنتج",
+  "toolShootPromise": "صور إعلانية من صورة واحدة",
+  "toolVideoTitle": "استوديو الفيديو",
+  "toolVideoPromise": "مونتاج وترجمة ورسوميات لفيديو صوّرته",
+  "toolFilmTitle": "فيلم العلامة",
+  "toolFilmPromise": "فيلم دعائي بصوت من فكرتك",
+  "toolPlanTitle": "الخطة التسويقية",
+  "toolPlanPromise": "تقويم محتوى لشهر كامل",
+  "toolCatalogTitle": "مجلة العروض",
+  "toolCatalogPromise": "مجلة منتجات برابط للمشاركة وملف للطباعة",
+  "toolBrandTitle": "هويتي البصرية",
+  "toolBrandPromise": "الشعار والألوان والخطوط في كل ما تصنعه",
+  "tabHome": "الرئيسية",
+  "tabLibrary": "أعمالي",
+  "tabCreate": "إنشاء",
+  "tabCreateHint": "إنشاء محتوى جديد",
+  "tabPlan": "الخطة",
+  "tabAccount": "حسابي",
+  "navigationLabel": "التنقل الرئيسي",
+  "comingSoon": "قريباً في التطبيق."
 }

@@ -4,6 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:injectable/injectable.dart';
 import 'package:rushd_studio/app/router/app_routes.dart';
 import 'package:rushd_studio/app/router/streams_listenable.dart';
+import 'package:rushd_studio/app/shell/app_shell.dart';
+import 'package:rushd_studio/core/extensions/context_extensions.dart';
+import 'package:rushd_studio/core/widgets/coming_soon.dart';
+import 'package:rushd_studio/features/account/presentation/pages/account_page.dart';
 import 'package:rushd_studio/features/auth/presentation/cubit/session_cubit.dart';
 import 'package:rushd_studio/features/auth/presentation/pages/check_inbox_page.dart';
 import 'package:rushd_studio/features/auth/presentation/pages/forgot_password_page.dart';
@@ -59,7 +63,49 @@ class AppRouter {
           ),
         ],
       ),
-      GoRoute(path: AppRoutes.home, builder: (_, _) => const HomePage()),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => AppShell(navigationShell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.home,
+                builder: (_, _) => const HomePage(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.library,
+                builder: (context, _) =>
+                    ComingSoonPage(title: context.l10n.tabLibrary),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.plan,
+                builder: (context, _) =>
+                    ComingSoonPage(title: context.l10n.tabPlan),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.account,
+                builder: (_, _) => const AccountPage(),
+              ),
+            ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.create,
+        builder: (context, _) => ComingSoonPage(title: context.l10n.tabCreate),
+      ),
     ],
   );
 

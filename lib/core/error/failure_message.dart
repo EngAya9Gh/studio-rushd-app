@@ -1,4 +1,5 @@
 import 'package:rushd_studio/core/error/failure.dart';
+import 'package:rushd_studio/core/utils/credits_format.dart';
 import 'package:rushd_studio/l10n/gen/app_localizations.dart';
 
 extension FailureMessage on Failure {
@@ -24,8 +25,8 @@ String _apiMessage(ApiFailure failure, AppLocalizations l10n) =>
       .appleEmailMissing => l10n.errorAppleEmailMissing,
       .insufficientCredits => switch ((failure.needed, failure.balance)) {
         (final num needed, final num balance) => l10n.errorInsufficientCredits(
-          _credits(needed),
-          _credits(balance),
+          formatCredits(needed),
+          formatCredits(balance),
         ),
         _ => l10n.errorInsufficientCreditsGeneric,
       },
@@ -63,7 +64,3 @@ String _apiMessage(ApiFailure failure, AppLocalizations l10n) =>
         _ => failure.message ?? l10n.errorUnknown,
       },
     };
-
-/// `30` not `30.0`, but keep `2.25`.
-String _credits(num value) =>
-    value == value.truncate() ? '${value.toInt()}' : '$value';

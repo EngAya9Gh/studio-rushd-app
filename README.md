@@ -18,7 +18,9 @@ make run-dev   # تشغيل على بيئة التطوير
 
 للمعاينة السريعة في Chrome: `make run-web`، أو **Rushd Studio (dev, Chrome)**. الخادم يسمح بطلبات المتصفح، فلا حاجة إلى `--disable-web-security`. ولا تشغّل التطبيق بلا `--dart-define-from-file`: بدونه لا يعرف التطبيق عنوان الخادم ويتوقف عند البداية.
 
-> ملفات الكود المولَّد (`*.g.dart`، `*.freezed.dart`، `injection.config.dart`، `lib/l10n/gen/`) لا تُرفع على Git. شغّل `make gen` بعد كل `git pull`، أو `make watch` أثناء العمل.
+> ملفات الكود المولَّد (`*.g.dart`، `*.freezed.dart`، `injection.config.dart`) لا تُرفع على Git. شغّل `make gen` بعد كل `git pull`، أو `make watch` أثناء العمل.
+>
+> ملفات الترجمة المولَّدة في `lib/l10n/gen/` مرفوعة على Git عن قصد، لأن أدوات Flutter قد تحذفها أثناء البناء، خصوصاً إذا امتلأ القرص. إن ظهر خطأ `app_localizations.dart: No such file`، فشغّل `flutter gen-l10n` أو `git checkout lib/l10n/gen`.
 
 ## البيئات
 

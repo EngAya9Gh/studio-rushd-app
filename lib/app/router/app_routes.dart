@@ -13,7 +13,12 @@ abstract final class AppRoutes {
   /// Takes `?email=`.
   static const String checkInbox = '/welcome/check-inbox';
 
+  // Signed-in tabs, then full-screen pages above them.
   static const String home = '/';
+  static const String library = '/library';
+  static const String plan = '/plan';
+  static const String account = '/account';
+  static const String create = '/create';
 
   static bool isSignedOutOnly(String location) => location.startsWith(welcome);
 }

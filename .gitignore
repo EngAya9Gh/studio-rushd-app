@@ -49,7 +49,6 @@ app.*.map.json
 *.freezed.dart
 *.config.dart
 *.mocks.dart
-lib/l10n/gen/
 
 # Local env overrides that may hold secrets
 env/*.local.json
